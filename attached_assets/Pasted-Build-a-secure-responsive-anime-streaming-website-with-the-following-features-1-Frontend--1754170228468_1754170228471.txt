@@ -1,0 +1,42 @@
+Build a secure, responsive anime streaming website with the following features:
+
+1. Frontend:
+   - Use React.js or Next.js with Tailwind CSS for a modern, fast UI.
+   - Display anime series categorized by genre, year, status (Ongoing/Completed), and language.
+   - Implement an HTML5 video player with advanced security:
+     - Disable right-click, drag, keyboard shortcuts (`Ctrl+U`, `Ctrl+Shift+I`, `F12`).
+     - Use blob URLs or secure HLS (.m3u8) streams to mask the real video URLs.
+     - Hide video source links via reverse proxy or signed URL tokens.
+     - Use JavaScript-based developer tool detection to block inspection and tampering.
+     - Optional: Use watermark overlay with dynamic text (e.g., IP or user ID) for deterrence.
+
+2. Backend:
+   - Use Node.js with Express or Django/Flask (Python) to serve dynamic content and APIs.
+   - Store anime metadata (title, description, episodes, etc.) in MongoDB or PostgreSQL.
+   - Host uploaded videos in a secured directory (e.g., `/var/www/anime_videos/`).
+   - Implement expiring signed URLs using JWT or HMAC tokens for stream protection.
+   - Stream videos via NGINX or an encrypted CDN with HLS+AES-128 encryption.
+
+3. Telegram Bot Integration:
+   - Create a Telegram bot using `python-telegram-bot` or `node-telegram-bot-api`.
+   - Bot should accept video files and collect metadata interactively:
+     - Title, episode number, description, thumbnail, genre, language, etc.
+     - Ask admin for target path or category (e.g., “One Piece ➝ Season 2 ➝ Ep 3”).
+   - On `/upload`, the bot:
+     - Uploads video to specified server path (e.g., `/var/www/anime_videos/{series}/{ep}`).
+     - Sends metadata via HTTP POST to the website backend API to update the database.
+     - Optionally compresses or splits video before upload (optional enhancement).
+     - Sends confirmation message with preview and website watch link.
+
+4. Admin & Security:
+   - Restrict bot usage to admin Telegram IDs.
+   - Protect API endpoints using API keys or IP whitelisting.
+   - Ensure all video links are protected with short-lived access tokens or blob URLs.
+   - Optional: Add anti-screenshot watermark, hotlink protection, and referer checks.
+
+5. Hosting & Deployment:
+   - Host the site on VPS (Ubuntu + Nginx) or Render/Heroku with a reverse proxy.
+   - Use Cloudflare for additional DDoS and scraping protection.
+   - Use HTTPS with Let's Encrypt or Cloudflare SSL.
+
+Goal: Users can **watch anime securely**, **cannot download videos**, **cannot view/copy video links**, and **content is uploaded automatically by an admin-only Telegram bot** that simply asks for the **upload destination (series/episode folder)** and handles the rest.
