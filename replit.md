@@ -1,8 +1,17 @@
 # Overview
 
-AniStream is a secure anime streaming platform built with modern web technologies. The application provides a comprehensive solution for anime content delivery with advanced security features, user authentication, and administrative content management. The platform is designed to prevent video piracy through various security measures while maintaining a smooth user experience.
+AniStream is a comprehensive secure anime streaming platform built with modern web technologies. The application provides a complete solution for anime content delivery with advanced security features, user authentication, administrative content management, and automated Telegram bot integration. The platform is designed to prevent video piracy through various security measures while maintaining a smooth user experience.
 
-The application features a React-based frontend with Tailwind CSS for styling, a Node.js/Express backend with PostgreSQL database integration, and includes an admin panel for content management. The system is built with security as a primary concern, implementing various anti-piracy measures and user access controls.
+The application features a React-based frontend with Tailwind CSS for styling, a Node.js/Express backend with PostgreSQL database integration, an admin panel for content management, and a fully functional Telegram bot for remote content uploads. The system is built with security as a primary concern, implementing various anti-piracy measures and user access controls.
+
+## Recent Changes (January 2025)
+- ✅ Complete Telegram bot integration with interactive commands
+- ✅ Admin-only access control for bot operations  
+- ✅ Content upload workflow supporting anime series and episodes
+- ✅ Large file support (2GB video uploads via Telegram)
+- ✅ Comprehensive deployment documentation for Render/Heroku
+- ✅ Production-ready configuration with environment variable setup
+- ✅ Full integration with existing database and API endpoints
 
 # User Preferences
 
@@ -62,12 +71,15 @@ Multiple layers of security implement anti-piracy measures:
 - **Input Validation**: Zod schema validation for all API endpoints and file uploads
 
 ## Content Management System
-Admin-only functionality for content upload and management:
+Multiple interfaces for content upload and management:
 
+- **Web Admin Panel**: Browser-based interface for content management with forms and validation
+- **Telegram Bot Integration**: Remote content management through interactive bot commands
 - **File Upload**: Multer-based video file handling with type and size restrictions (2GB limit)
 - **Metadata Management**: Forms for anime and episode information with validation
 - **Bulk Operations**: Support for series and episode management
-- **Integration Ready**: Prepared for Telegram bot integration for automated uploads
+- **Interactive Workflows**: Step-by-step guided upload process via Telegram bot
+- **Admin Access Control**: Telegram bot restricted to authorized admin user IDs
 
 # External Dependencies
 
