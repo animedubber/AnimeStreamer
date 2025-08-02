@@ -15,7 +15,7 @@ import {
   type WatchHistory,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and, ilike, inArray } from "drizzle-orm";
+import { eq, desc, and, ilike, inArray, sql } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -82,7 +82,7 @@ export class DatabaseStorage implements IStorage {
     return await db
       .select()
       .from(anime)
-      .where(ilike(anime.genres, `%${genre}%`))
+      .where(sql`${anime.genres} && ARRAY[${genre}]`)
       .orderBy(desc(anime.rating));
   }
 

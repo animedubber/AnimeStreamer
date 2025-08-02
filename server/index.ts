@@ -1,6 +1,7 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { AniStreamTelegramBot } from "./telegramBot";
 
 const app = express();
 app.use(express.json());
@@ -37,6 +38,30 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  // Initialize Telegram Bot if token is provided
+  let telegramBot: AniStreamTelegramBot | null = null;
+  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_ADMIN_IDS) {
+    try {
+      const adminIds = process.env.TELEGRAM_ADMIN_IDS.split(',').map(id => parseInt(id.trim()));
+      telegramBot = new AniStreamTelegramBot(process.env.TELEGRAM_BOT_TOKEN, adminIds);
+      telegramBot.start();
+      log('🤖 Telegram bot initialized successfully');
+    } catch (error) {
+      console.error('❌ Failed to initialize Telegram bot:', error);
+    }
+  } else {
+    log('ℹ️  Telegram bot not configured. Set TELEGRAM_BOT_TOKEN and TELEGRAM_ADMIN_IDS to enable.');
+  }
+
+  // Graceful shutdown
+  process.on('SIGINT', () => {
+    log('🛑 Shutting down gracefully...');
+    if (telegramBot) {
+      telegramBot.stop();
+    }
+    process.exit(0);
+  });
+
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {

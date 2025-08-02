@@ -67,22 +67,18 @@ export default function Header({ onSearch }: HeaderProps) {
 
           {/* Navigation Menu */}
           <nav className="hidden lg:flex items-center space-x-8">
-            <Link href="/">
-              <a className="text-gray-300 hover:text-electric-purple transition-colors duration-200 font-medium" data-testid="link-home">
-                Home
-              </a>
+            <Link href="/" className="text-gray-300 hover:text-electric-purple transition-colors duration-200 font-medium" data-testid="link-home">
+              Home
             </Link>
-            <Link href="/#browse">
-              <a className="text-gray-300 hover:text-electric-purple transition-colors duration-200 font-medium" data-testid="link-browse">
-                Browse
-              </a>
+            <Link href="/#browse" className="text-gray-300 hover:text-electric-purple transition-colors duration-200 font-medium" data-testid="link-browse">
+              Browse
             </Link>
-            <a href="#" className="text-gray-300 hover:text-electric-purple transition-colors duration-200 font-medium" data-testid="link-my-list">
+            <button className="text-gray-300 hover:text-electric-purple transition-colors duration-200 font-medium" data-testid="link-my-list">
               My List
-            </a>
-            <a href="#" className="text-gray-300 hover:text-electric-purple transition-colors duration-200 font-medium" data-testid="link-popular">
+            </button>
+            <button className="text-gray-300 hover:text-electric-purple transition-colors duration-200 font-medium" data-testid="link-popular">
               Popular
-            </a>
+            </button>
           </nav>
 
           {/* User Actions */}
